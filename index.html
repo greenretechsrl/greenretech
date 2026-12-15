@@ -567,12 +567,11 @@ body.pv-open > section,body.pv-open > footer,body.pv-open > #acasa{display:none 
 .pv-desc{font-size:16px;line-height:1.75;color:var(--muted);margin-bottom:26px;}
 .pv-price{font-family:"Sora",sans-serif;font-weight:700;font-size:32px;color:var(--amber);margin-bottom:26px;}
 .pv-actions{display:flex;flex-direction:column;gap:12px;max-width:340px;}
-.pv-long{max-width:1100px;margin:60px auto 0;border:1px solid var(--border);background:rgba(18,36,28,.6);}
-.pv-long summary{cursor:pointer;list-style:none;padding:20px 24px;font-family:"Sora",sans-serif;font-weight:700;font-size:16px;color:var(--white);display:flex;justify-content:space-between;align-items:center;}
-.pv-long summary::-webkit-details-marker{display:none;}
-.pv-long summary::after{content:"+";font-size:22px;color:var(--orange2);}
-.pv-long[open] summary::after{content:"\2212";}
-.pv-long-body{padding:0 24px 24px;font-size:15px;line-height:1.8;color:var(--muted);}
+.pv-long{max-width:1100px;margin:40px auto 0;}
+.pv-toggle{display:inline-flex;align-items:center;gap:8px;font-family:"Sora",sans-serif;font-weight:700;font-size:15px;color:var(--white);background:rgba(18,36,28,.6);border:1px solid var(--border);padding:12px 22px;cursor:pointer;transition:border-color .3s;}
+.pv-toggle:hover{border-color:var(--orange2);}
+.pv-long-body{margin-top:18px;padding:24px;border:1px solid var(--border);background:rgba(18,36,28,.6);font-size:15px;line-height:1.8;color:var(--muted);}
+.pv-long-body[hidden]{display:none;}
 .pv-long-body p+p{margin-top:14px;}
 .pv-related{max-width:1100px;margin:70px auto 0;}
 .pv-related h3{font-family:"Sora",sans-serif;font-weight:700;font-size:22px;margin-bottom:22px;}
@@ -1015,9 +1014,11 @@ body.pv-open > section,body.pv-open > footer,body.pv-open > #acasa{display:none 
       <a href="#produse">iPhone 12</a>
       <a href="#produse">iPhone 13</a>
       <a href="#produse">iPhone 13 Pro</a>
+      <a href="#produse">iPhone 13 Pro Max</a>
       <a href="#produse">iPhone 14</a>
       <a href="#produse">iPhone 14 Pro Max</a>
       <a href="#produse">iPhone 15 Pro</a>
+      <a href="#produse">iPhone 16</a>
       <a href="#produse">iPhone 17</a>
       <a href="#produse">Samsung Galaxy S24</a>
     </div>
@@ -1758,21 +1759,20 @@ if(auth){
 
 <script>
 (function(){
-  /* ===== PAGINA FIECĂRUI TELEFON =====
-     Descrierea lungă (opțională, apare sub preț, ascunsă până apasă cineva).
-     Scrie-o între ghilimele, pentru telefonul respectiv. Paragrafele se separă cu un rând gol.
-     Lasă "" dacă nu vrei descriere lungă pentru un telefon. */
+  /* ===== DESCRIERI DETALIATE =====
+     Apar la apăsarea butonului „Detalii” de pe pagina fiecărui telefon.
+     Paragrafele se separă cu un rând gol. Lasă "" pentru telefoanele fără descriere. */
   var DESCRIERI_LUNGI = {
-    'iPhone 12': '',
-    'iPhone 13': '',
-    'iPhone 13 Pro': '',
-    'iPhone 13 Pro Max': '',
-    'iPhone 14': '',
-    'iPhone 14 Pro Max': '',
-    'iPhone 15 Pro': '',
-    'iPhone 16': '',
-    'iPhone 17': '',
-    'Samsung Galaxy S24': ''
+    "iPhone 12": "Lansat în 2020\n\niPhone 12 dispune de un ecran Super Retina XDR OLED de 6,1 inchi, care oferă imagini clare, culori intense și contrast ridicat. Este echipat cu procesorul A14 Bionic, care asigură performanță rapidă în utilizarea aplicațiilor și a jocurilor.\n\nSistemul foto dual de 12 MP include o cameră principală și una ultra-wide, pentru fotografii detaliate și cadre extinse. Telefonul beneficiază de tehnologia 5G, protecție Ceramic Shield și rezistență la apă și praf certificată IP68.",
+    "iPhone 13": "Lansat în 2021\n\niPhone 13 este echipat cu un ecran Super Retina XDR OLED de 6,1 inchi, care oferă o experiență vizuală deosebită, cu luminozitate ridicată și culori realiste. Procesorul A15 Bionic asigură o funcționare rapidă și eficientă.\n\nSistemul dual de camere de 12 MP permite realizarea fotografiilor de calitate, inclusiv în condiții de iluminare redusă. Funcția Cinematic Mode oferă posibilitatea înregistrării videoclipurilor cu efect de profunzime și focalizare automată inteligentă. Telefonul include conectivitate 5G și protecție Ceramic Shield.",
+    "iPhone 13 Pro": "Lansat în 2021\n\niPhone 13 Pro dispune de un ecran Super Retina XDR OLED de 6,1 inchi, cu tehnologie ProMotion și rată de reîmprospătare adaptivă de până la 120 Hz, pentru o utilizare fluidă.\n\nTelefonul este echipat cu procesorul A15 Bionic și un sistem profesional de trei camere foto de 12 MP: principală, ultra-wide și teleobiectiv. Acesta oferă funcții precum modul Noapte, fotografia macro, Apple ProRAW și înregistrarea video ProRes. Designul premium este completat de rama din oțel inoxidabil și protecția Ceramic Shield.",
+    "iPhone 14": "Lansat în 2022\n\niPhone 14 beneficiază de un ecran Super Retina XDR OLED de 6,1 inchi, care oferă imagini clare și culori naturale. Procesorul A15 Bionic, cu GPU cu 5 nuclee, asigură performanță ridicată și eficiență în utilizarea zilnică.\n\nSistemul foto dual de 12 MP include o cameră principală îmbunătățită și o cameră ultra-wide, oferind fotografii de calitate chiar și în condiții de iluminare redusă. Printre funcțiile sale se numără modul Cinematic, modul Acțiune și tehnologia Photonic Engine. Telefonul include și funcții de siguranță precum Detectare accident și SOS urgențe prin satelit, acolo unde serviciul este disponibil.",
+    "iPhone 14 Pro Max": "Lansat în 2022\n\niPhone 14 Pro Max este echipat cu un ecran Super Retina XDR OLED de 6,7 inchi, cu tehnologie ProMotion de până la 120 Hz și funcția Always-On Display. Dynamic Island oferă o modalitate interactivă de afișare a notificărilor și activităților.\n\nTelefonul utilizează procesorul A16 Bionic și dispune de un sistem profesional de camere foto, cu senzor principal de 48 MP, cameră ultra-wide și teleobiectiv. Include funcții avansate precum Apple ProRAW, ProRes, modul Cinematic și modul Acțiune. Construcția premium este realizată din oțel inoxidabil și sticlă mată texturată.",
+    "iPhone 15 Pro": "Lansat în 2023\n\niPhone 15 Pro se remarcă prin construcția din titan, care oferă rezistență și un aspect premium. Ecranul Super Retina XDR OLED de 6,1 inchi beneficiază de tehnologia ProMotion, Dynamic Island și funcția Always-On Display.\n\nProcesorul A17 Pro oferă performanțe ridicate în aplicații, jocuri și activități complexe. Sistemul profesional de camere include un senzor principal de 48 MP, o cameră ultra-wide de 12 MP și un teleobiectiv de 12 MP cu zoom optic 3x.\n\nTelefonul dispune de port USB-C cu suport USB 3, buton Action personalizabil și funcții avansate de fotografiere și filmare.",
+    "iPhone 17": "Lansat în 2025\n\niPhone 17 este echipat cu un ecran Super Retina XDR OLED de 6,3 inchi, care include tehnologia ProMotion cu rată de reîmprospătare adaptivă de până la 120 Hz, Dynamic Island și funcția Always-On Display.\n\nDispozitivul beneficiază de procesorul A19 și de un sistem foto avansat, cu camere Fusion de 48 MP, concepute pentru fotografii detaliate și înregistrări video de calitate. Camera frontală Center Stage de 18 MP oferă funcții îmbunătățite pentru selfie-uri și apeluri video.\n\nDesignul include protecție Ceramic Shield 2 pe partea frontală, iar conectivitatea USB-C permite încărcarea și transferul de date.",
+    "Samsung Galaxy S24": "Lansat în 2024\n\nSamsung Galaxy S24 dispune de un ecran Dynamic AMOLED 2X de 6,2 inchi, cu rezoluție Full HD+ și rată de reîmprospătare adaptivă de până la 120 Hz. Designul compact și elegant este completat de o construcție premium.\n\nTelefonul integrează procesorul Exynos 2400 în versiunea comercializată în România și beneficiază de funcțiile Galaxy AI, care permit traducerea conversațiilor, asistarea redactării textelor și editarea inteligentă a fotografiilor.\n\nSistemul foto este format dintr-o cameră principală de 50 MP, una ultra-wide de 12 MP și un teleobiectiv de 10 MP cu zoom optic 3x. Bateria de 4.000 mAh și conectivitatea 5G completează caracteristicile dispozitivului.",
+    "iPhone 13 Pro Max": "Lansat în 2021\n\niPhone 13 Pro Max este un smartphone performant, construit cu o ramă din oțel inoxidabil și sticlă mată texturată pe partea din spate. Acesta dispune de un ecran Super Retina XDR OLED de 6,7 inchi, cu tehnologie ProMotion și rată de reîmprospătare adaptivă de până la 120 Hz, oferind imagini fluide și culori realiste.\n\nTelefonul utilizează procesorul A15 Bionic, care asigură performanță ridicată în utilizarea aplicațiilor, jocurilor și activităților multimedia.\n\nSistemul profesional de camere este format din trei senzori de 12 MP: cameră principală, cameră ultra-wide și teleobiectiv. Acesta permite realizarea fotografiilor de calitate, inclusiv în condiții de lumină redusă, fotografii macro și înregistrări video în format ProRes.\n\nModelul beneficiază de Face ID, conectivitate 5G, protecție Ceramic Shield și rezistență la apă și praf certificată IP68.",
+    "iPhone 16": "Lansat în 2024\n\niPhone 16 dispune de un ecran Super Retina XDR OLED de 6,1 inchi, care oferă imagini clare, culori naturale și luminozitate ridicată. Designul este realizat din aluminiu, cu protecție Ceramic Shield pe partea frontală.\n\nTelefonul este echipat cu procesorul A18, care asigură performanță ridicată și eficiență în utilizarea aplicațiilor, jocurilor și funcțiilor Apple Intelligence.\n\nSistemul foto dual include o cameră principală Fusion de 48 MP și o cameră ultra-wide de 12 MP, oferind fotografii detaliate și posibilitatea realizării fotografiilor macro. Dispozitivul permite înregistrarea videoclipurilor de calitate și include funcții precum modul Cinematic și modul Acțiune.\n\nPrintre caracteristicile suplimentare se numără Dynamic Island, butonul Acțiune, Comenzi cameră, conectivitatea 5G și portul USB-C."
   };
 
   var grid = document.querySelector('#produse .device-grid');
@@ -1859,17 +1859,27 @@ if(auth){
     row.appendChild(info);
     view.appendChild(row);
 
-    /* descriere lungă, opțională, sub preț */
+    /* descriere detaliată: buton „Detalii”, apare/dispare la fiecare apăsare */
     var lung = (DESCRIERI_LUNGI[p.title] || '').trim();
     if(lung){
-      var det = el('details','pv-long');
-      det.appendChild(el('summary', null, 'Citește descrierea completă'));
+      var wrap = el('div','pv-long');
+      var tgl = el('button','pv-toggle','Detalii ▾');
+      tgl.type = 'button';
+      tgl.setAttribute('aria-expanded','false');
       var body = el('div','pv-long-body');
+      body.hidden = true;
       lung.split(/\n\s*\n/).forEach(function(par){
         if(par.trim()) body.appendChild(el('p', null, par.trim()));
       });
-      det.appendChild(body);
-      view.appendChild(det);
+      tgl.addEventListener('click', function(){
+        var deschis = body.hidden;
+        body.hidden = !deschis;
+        tgl.setAttribute('aria-expanded', String(deschis));
+        tgl.textContent = deschis ? 'Detalii ▴' : 'Detalii ▾';
+      });
+      wrap.appendChild(tgl);
+      wrap.appendChild(body);
+      view.appendChild(wrap);
     }
 
     /* te-ar mai putea interesa și: celelalte telefoane */
