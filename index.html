@@ -549,6 +549,53 @@ img,svg,iframe{max-width:100%;}
 .cat-empty button{margin-top:14px;}
 @media(max-width:960px){.nav-mid{gap:0;}.nav-search input,.nav-search input:focus{width:170px;}}
 @media(max-width:640px){.nav-search input,.nav-search input:focus{width:110px;padding-left:30px;font-size:13px;}.nav-search svg{left:9px;}.cat-toolbar{margin-bottom:20px;}}
+
+/* ===== PAGINA FIECĂRUI TELEFON ===== */
+.device-card-imgwrap,.device-card-info{cursor:pointer;}
+.device-card-cta{cursor:pointer;}
+#product-view{display:none;position:relative;z-index:2;min-height:100vh;padding:120px 6% 90px;}
+body.pv-open #product-view{display:block;}
+body.pv-open > section,body.pv-open > footer,body.pv-open > #acasa{display:none !important;}
+.pv-back{display:inline-block;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:28px;transition:color .3s;}
+.pv-back:hover{color:var(--orange2);}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;max-width:1100px;margin:0 auto;}
+.pv-img{width:100%;max-width:440px;aspect-ratio:1/1;background:#0a120f;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:28px;}
+.pv-img img{max-width:100%;max-height:100%;object-fit:contain;}
+.pv-info{padding-top:6px;}
+.pv-info .device-card-tag{display:block;margin-bottom:10px;}
+.pv-title{font-family:"Sora",sans-serif;font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:18px;}
+.pv-desc{font-size:16px;line-height:1.75;color:var(--muted);margin-bottom:26px;}
+.pv-price{font-family:"Sora",sans-serif;font-weight:700;font-size:32px;color:var(--amber);margin-bottom:26px;}
+.pv-actions{display:flex;flex-direction:column;gap:12px;max-width:340px;}
+.pv-long{max-width:1100px;margin:60px auto 0;border:1px solid var(--border);background:rgba(18,36,28,.6);}
+.pv-long summary{cursor:pointer;list-style:none;padding:20px 24px;font-family:"Sora",sans-serif;font-weight:700;font-size:16px;color:var(--white);display:flex;justify-content:space-between;align-items:center;}
+.pv-long summary::-webkit-details-marker{display:none;}
+.pv-long summary::after{content:"+";font-size:22px;color:var(--orange2);}
+.pv-long[open] summary::after{content:"\2212";}
+.pv-long-body{padding:0 24px 24px;font-size:15px;line-height:1.8;color:var(--muted);}
+.pv-long-body p+p{margin-top:14px;}
+.pv-related{max-width:1100px;margin:70px auto 0;}
+.pv-related h3{font-family:"Sora",sans-serif;font-weight:700;font-size:22px;margin-bottom:22px;}
+.pv-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.pv-rel{display:flex;flex-direction:column;border:1px solid rgba(22,163,74,0.12);background:var(--dark);text-decoration:none;color:var(--white);transition:border-color .3s;}
+.pv-rel:hover{border-color:rgba(22,163,74,0.4);}
+.pv-rel-img{aspect-ratio:1/1;background:#0a120f;display:flex;align-items:center;justify-content:center;padding:12px;}
+.pv-rel-img img{max-width:100%;max-height:100%;object-fit:contain;}
+.pv-rel-info{padding:12px 14px 14px;}
+.pv-rel-title{font-family:"Sora",sans-serif;font-weight:600;font-size:14px;display:block;margin-bottom:6px;}
+.pv-rel-price{font-family:"Sora",sans-serif;font-weight:700;font-size:16px;color:var(--amber);}
+@media(max-width:960px){
+  .pv-grid{grid-template-columns:1fr;gap:32px;}
+  .pv-related-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:640px){
+  #product-view{padding:96px 4% 60px;}
+  .pv-img{padding:16px;}
+  .pv-price{font-size:26px;}
+  .pv-related-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .pv-rel-info{padding:10px;}
+  .pv-rel-title{font-size:13px;}
+}
 </style>
 </head>
 <body>
@@ -990,6 +1037,8 @@ img,svg,iframe{max-width:100%;}
   </div>
   <div class="f-copy">© 2026 GreenReTech · proiect educațional, prețuri folosite în scop didactic</div>
 </footer>
+<div id="product-view" aria-live="polite"></div>
+
 
 <!-- COȘ DE CUMPĂRĂTURI -->
 <div class="order-overlay" id="order-overlay" onclick="if(event.target===this)closeOrderNotice()">
@@ -1704,6 +1753,178 @@ if(auth){
   resetBtn.addEventListener('click',resetAll);
   emptyReset.addEventListener('click',resetAll);
   apply();
+})();
+</script>
+
+<script>
+(function(){
+  /* ===== PAGINA FIECĂRUI TELEFON =====
+     Descrierea lungă (opțională, apare sub preț, ascunsă până apasă cineva).
+     Scrie-o între ghilimele, pentru telefonul respectiv. Paragrafele se separă cu un rând gol.
+     Lasă "" dacă nu vrei descriere lungă pentru un telefon. */
+  var DESCRIERI_LUNGI = {
+    'iPhone 12': '',
+    'iPhone 13': '',
+    'iPhone 13 Pro': '',
+    'iPhone 13 Pro Max': '',
+    'iPhone 14': '',
+    'iPhone 14 Pro Max': '',
+    'iPhone 15 Pro': '',
+    'iPhone 16': '',
+    'iPhone 17': '',
+    'Samsung Galaxy S24': ''
+  };
+
+  var grid = document.querySelector('#produse .device-grid');
+  var view = document.getElementById('product-view');
+  if(!grid || !view) return;
+  var origTitle = document.title;
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+  function slugify(s){
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+  function readCard(c){
+    var title = c.querySelector('.device-card-title').textContent.trim();
+    var priceTxt = c.querySelector('.device-card-price').textContent.trim();
+    var descEl = c.querySelector('.device-card-desc');
+    var img = c.querySelector('.device-card-img');
+    return {
+      title: title,
+      slug: slugify(title),
+      tag: c.querySelector('.device-card-tag').textContent.trim(),
+      priceTxt: priceTxt,
+      price: parseInt(priceTxt.replace(/\D/g,''),10) || 0,
+      desc: descEl ? descEl.textContent.trim() : '',
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? img.getAttribute('alt') : title
+    };
+  }
+  function allProducts(){
+    return Array.prototype.slice.call(grid.querySelectorAll('.device-card')).map(readCard);
+  }
+
+  /* click pe card (în afara butoanelor/linkurilor) deschide pagina telefonului */
+  grid.addEventListener('click', function(e){
+    if(e.target.closest('a,button')) return;
+    var card = e.target.closest('.device-card');
+    if(!card) return;
+    location.hash = '#telefon/' + readCard(card).slug;
+  });
+
+  function openProduct(slug){
+    var list = allProducts();
+    var p = null;
+    for(var i = 0; i < list.length; i++){
+      if(list[i].slug === slug){ p = list[i]; break; }
+    }
+    if(!p) return false;
+
+    view.innerHTML = '';
+
+    var back = el('a','pv-back','← Înapoi la telefoane');
+    back.href = '#produse';
+    view.appendChild(back);
+
+    var row = el('div','pv-grid');
+
+    var imgBox = el('div','pv-img');
+    var img = el('img');
+    img.src = p.src;
+    img.alt = p.alt;
+    imgBox.appendChild(img);
+    row.appendChild(imgBox);
+
+    var info = el('div','pv-info');
+    info.appendChild(el('span','device-card-tag', p.tag));
+    info.appendChild(el('h1','pv-title', p.title));
+    if(p.desc) info.appendChild(el('p','pv-desc', p.desc));
+    info.appendChild(el('div','pv-price', p.priceTxt));
+
+    var acts = el('div','pv-actions');
+    var btn = el('button','device-card-cta','🛒 Adaugă în coș');
+    btn.addEventListener('click', function(){ addToCart(p.title, p.price, btn); });
+    var mail = el('a','device-card-link','Scrie-ne pentru detalii');
+    mail.href = 'mailto:greenretechsrl@gmail.com?subject=' + encodeURIComponent('Comanda ' + p.title);
+    mail.addEventListener('click', triggerNavEffect);
+    acts.appendChild(btn);
+    acts.appendChild(mail);
+    info.appendChild(acts);
+
+    row.appendChild(info);
+    view.appendChild(row);
+
+    /* descriere lungă, opțională, sub preț */
+    var lung = (DESCRIERI_LUNGI[p.title] || '').trim();
+    if(lung){
+      var det = el('details','pv-long');
+      det.appendChild(el('summary', null, 'Citește descrierea completă'));
+      var body = el('div','pv-long-body');
+      lung.split(/\n\s*\n/).forEach(function(par){
+        if(par.trim()) body.appendChild(el('p', null, par.trim()));
+      });
+      det.appendChild(body);
+      view.appendChild(det);
+    }
+
+    /* te-ar mai putea interesa și: celelalte telefoane */
+    var others = list.filter(function(x){ return x.slug !== p.slug; });
+    if(others.length){
+      var rel = el('div','pv-related');
+      rel.appendChild(el('h3', null, 'Te-ar mai putea interesa și'));
+      var rg = el('div','pv-related-grid');
+      others.forEach(function(o){
+        var a = el('a','pv-rel');
+        a.href = '#telefon/' + o.slug;
+        var ri = el('div','pv-rel-img');
+        var im = el('img');
+        im.src = o.src;
+        im.alt = o.alt;
+        ri.appendChild(im);
+        var inf = el('div','pv-rel-info');
+        inf.appendChild(el('span','pv-rel-title', o.title));
+        inf.appendChild(el('span','pv-rel-price', o.priceTxt));
+        a.appendChild(ri);
+        a.appendChild(inf);
+        rg.appendChild(a);
+      });
+      rel.appendChild(rg);
+      view.appendChild(rel);
+    }
+
+    document.title = p.title + ' · GreenReTech';
+    document.body.classList.add('pv-open');
+    window.scrollTo(0, 0);
+    return true;
+  }
+
+  function closeProduct(){
+    if(!document.body.classList.contains('pv-open')) return false;
+    document.body.classList.remove('pv-open');
+    view.innerHTML = '';
+    document.title = origTitle;
+    return true;
+  }
+
+  function route(){
+    var h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch(err) { h = location.hash.slice(1); }
+    if(h.indexOf('telefon/') === 0 && openProduct(h.slice(8))) return;
+    var wasOpen = closeProduct();
+    /* după ce ieșim din pagina telefonului, mergi la secțiunea cerută din link */
+    if(wasOpen && h){
+      var target = document.getElementById(h);
+      if(target) requestAnimationFrame(function(){ target.scrollIntoView(); });
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
 })();
 </script>
 </body>
